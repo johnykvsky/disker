@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Disker
+GenericName=Drive Manager
+Comment=Mount, unplug, erase and write images to USB drives
+Exec=disker
+Icon=disker
+Terminal=false
+Categories=System;Filesystem;
+Keywords=disk;drive;usb;stick;mount;unmount;eject;format;iso;image;
+StartupWMClass=disker

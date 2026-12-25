@@ -1,0 +1,28 @@
+[package]
+name = "disker"
+version = "0.0.2"
+edition = "2024"
+rust-version = "1.95"
+description = "A small app for mounting, unplugging and preparing internal and USB drives"
+license = "MIT"
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["default_fonts", "glow", "persistence", "wayland", "x11"] }
+egui_system_font_provider = "0.38.1"
+futures-util = { version = "0.3.34", default-features = false }
+rfd = { version = "0.18", default-features = false, features = ["xdg-portal", "wayland"] }
+rustix = { version = "1", features = ["fs"] }
+serde = "1"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+zbus = { version = "6.8", default-features = false, features = ["tokio"] }
+# Not used in code. Same version as eframe uses: without this feature the window
+# has no title bar on GNOME Wayland.
+winit = { version = "0.30", default-features = false, features = ["wayland-csd-adwaita"] }
+
+[profile.release]
+lto = "thin"
+strip = true
+
+[dev-dependencies]
+egui_kittest = { version = "0.38.1", default-features = false }
+zbus = { version = "6.8", default-features = false, features = ["service"] }
