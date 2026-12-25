@@ -133,11 +133,14 @@ fn real_name(path: impl AsRef<Path>) -> Option<String> {
 }
 
 /// The device behind a mount, by name and by number. Either can be missing: the
-/// name of the system's device can be /dev/root, which doesn't exist, and Btrfs
-/// has numbers of its own.
+/// name of the system's device can be /dev/root, which may not exist and isn't a
+/// name the kernel uses, and Btrfs has numbers of its own.
 fn mounted_devices(sys: &Path, mount: &Mount) -> impl Iterator<Item = String> {
     let by_name = mount.source.starts_with("/dev/");
-    let by_name = by_name.then(|| real_name(&mount.source)).flatten();
+    let by_name = by_name
+        .then(|| real_name(&mount.source))
+        .flatten()
+        .filter(|name| sys.join("class/block").join(name).exists());
     let by_number = real_name(sys.join("dev/block").join(&mount.number));
     by_name.into_iter().chain(by_number)
 }
@@ -380,9 +383,11 @@ mod tests {
             "\
 22 1 8:2 / / rw,noatime shared:1 - ext4 /dev/root rw
 23 22 0:5 / /dev rw - devtmpfs dev rw
-25 22 8:4 / /run/media/me/DATA rw - exfat /dev/none rw",
+25 22 8:4 / /run/media/me/DATA rw - exfat /dev/none rw
+26 22 0:50 / /mnt rw - ext4 /dev/null rw",
         );
         assert_eq!(info.system, set(["sda", "sda2"]));
+        // /dev/null exists everywhere but, like /dev/root, is no device in /sys.
         assert_eq!(info.mounted, set(["sda2", "sdb1"]));
     }
 
