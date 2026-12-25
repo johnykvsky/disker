@@ -1,2 +1,135 @@
-# disker
-Rust version of GNOME Disk Utility - fast, easy to use. Mount drives, unplug safely, erase, write ISO images
+# Disker
+
+A small, fast Linux app for everyday work with USB drives: mount them, unplug
+them safely, erase them, and write ISO images to them.
+
+[![CI](https://github.com/johnykvsky/disker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/johnykvsky/disker/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+![Rust 1.95+](https://img.shields.io/badge/rust-1.95%2B-orange)
+![Platform: Linux](https://img.shields.io/badge/platform-Linux-lightgrey)
+![GUI: egui](https://img.shields.io/badge/GUI-egui-blue)
+
+---
+
+![screenshot](screenshot.png)
+
+Disker is written in Rust with [egui](https://github.com/emilk/egui). The disk
+work is done by [UDisks2](https://github.com/storaged-project/udisks), the same
+system service GNOME Disks uses.
+
+## Features
+
+- **Drive list:** internal drives, USB drives and memory cards, updated as you
+  plug them in and out
+- **Partition map:** how a drive is divided, and how full each mounted partition is
+- **Mount and unmount:** one partition or the whole drive, with a read-only
+  option
+- **Safe to unplug:** shown only when nothing on the drive is in use and all
+  data has been written
+- **Busy drives:** names the programs that keep a drive in use, where possible
+- **Power off and eject:** for USB drives and memory cards
+- **Erase drive** (in the ⋮ menu): replaces everything with one exFAT, FAT32, NTFS or ext4
+  partition
+- **Restore image** (in the ⋮ menu): writes an `.iso` or `.img` file, then reads it back to check
+  it
+- **Fits in:** follows your desktop's light or dark theme, or uses the one you
+  choose with *Theme* at the bottom left, and your desktop's font where possible
+
+## Requirements
+
+- Linux with UDisks2 and polkit, which most desktop distributions include
+- [Rust](https://rustup.rs) and `make`, to build the app
+- An XDG desktop portal, for the file picker, theme and font
+- For erasing, the tools of the filesystem you choose:
+
+| Filesystem | Package |
+|---|---|
+| exFAT | `exfatprogs` |
+| FAT32 | `dosfstools` |
+| NTFS | `ntfs-3g` |
+| ext4 | `e2fsprogs` |
+
+Package names can differ between distributions. The erase dialog tells you if a
+tool is missing.
+
+## Install
+
+From the project folder, run:
+
+```sh
+make install
+```
+
+This builds Disker and adds it to your applications menu. It installs to
+`~/.local`, for your user only, and doesn't need `sudo`.
+
+To remove it:
+
+```sh
+make uninstall
+```
+
+## Safety
+
+- The drive your system runs from can't be unmounted, powered off or erased.
+- Only USB drives and memory cards can be erased or written to, and only after
+  you confirm the drive.
+- Right before the first change, Disker checks that it is still the same drive.
+- The window stays open while a drive is being erased or written to.
+- Drives in use are never forced to unmount.
+- Disker doesn't run as root. Your system asks for a password when one is needed.
+
+## Good to know
+
+- **Erasing isn't a secure wipe.** Recovery software may still find old files.
+- **Windows installer images** usually don't start from a USB drive written this
+  way. Use a tool such as Ventoy or WoeUSB for them.
+- **Unmounting in a terminal:** if you use `sudo umount`, wait for the command to
+  finish before unplugging. Disker can't see that it is still writing.
+- **After powering off a drive,** unplug it and plug it in again to use it.
+- **Mounting read-only** never changes a FAT, exFAT or ext4 partition. With others,
+  such as XFS and Btrfs, Linux may still finish writes that were interrupted.
+
+## Not planned
+
+Disker is meant to stay small. For these, use GNOME Disks or GParted:
+
+- Creating, resizing or deleting individual partitions
+- Checking and repairing filesystems
+- Creating images from drives, and writing compressed images
+- Benchmarks, drive settings and mounting at startup
+- RAID and network drives
+
+## Development
+
+| Command | What it does |
+|---|---|
+| `make run` | Builds and starts the app |
+| `make demo` | Starts it with made-up drives, so every button is safe to press |
+| `make test` | Runs the tests |
+| `make lint` | Checks formatting and common mistakes |
+| `make check` | Runs both, the same as CI |
+| `make build` | Builds the optimised app |
+| `make clean` | Deletes everything that was built |
+
+The tests never touch a real drive. They run against a stand-in for UDisks2 on a
+private message bus, which needs `dbus-daemon`.
+
+| Path | Contents |
+|---|---|
+| `src/app.rs` | The window, and what happens on a click |
+| `src/app/page.rs` | The drive list and the page about a drive |
+| `src/app/dialogs.rs` | The erase and restore dialogs |
+| `src/app/look.rs` | Colours, fonts, symbols and buttons |
+| `src/worker.rs` | Background thread between the window and UDisks2 |
+| `src/model.rs` | Turns UDisks2's data into drives and partitions |
+| `src/actions.rs` | Everything that changes a drive |
+| `src/image.rs` | Writing and checking images |
+| `src/host.rs` | Finds the system drive and the programs using a drive |
+| `src/system_theme.rs` | Follows the desktop's light or dark theme |
+| `src/font.rs` | Uses the desktop's font |
+| `tests/fake/` | The stand-in for UDisks2 |
+
+## License
+
+[MIT](LICENSE)
