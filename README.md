@@ -63,7 +63,13 @@ make install
 This builds Disker and adds it to your applications menu. It installs to
 `~/.local`, for your user only, and doesn't need `sudo`.
 
-To remove it:
+To install it for all users instead:
+
+```sh
+make build && sudo make install PREFIX=/usr/local
+```
+
+To remove it (with the same `PREFIX`, if you gave one):
 
 ```sh
 make uninstall
@@ -108,7 +114,8 @@ Disker is meant to stay small. For these, use GNOME Disks or GParted:
 | `make demo` | Starts it with made-up drives, so every button is safe to press |
 | `make test` | Runs the tests |
 | `make lint` | Checks formatting and common mistakes |
-| `make check` | Runs both, the same as CI |
+| `make fmt` | Formats the code |
+| `make check` | Runs `lint` and `test`, the same as CI |
 | `make build` | Builds the optimised app |
 | `make clean` | Deletes everything that was built |
 
