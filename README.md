@@ -1,4 +1,4 @@
-# Disker
+# disker
 
 A small, fast Linux app for everyday work with USB drives: mount them, unplug
 them safely, erase them, and write ISO images to them.
@@ -13,7 +13,7 @@ them safely, erase them, and write ISO images to them.
 
 ![screenshot](screenshot.png)
 
-Disker is written in Rust with [egui](https://github.com/emilk/egui). The disk
+disker is written in Rust with [egui](https://github.com/emilk/egui). The disk
 work is done by [UDisks2](https://github.com/storaged-project/udisks), the same
 system service GNOME Disks uses.
 
@@ -72,7 +72,7 @@ From the project folder, run:
 make install
 ```
 
-This builds Disker and adds it to your applications menu. It installs to
+This builds disker and adds it to your applications menu. It installs to
 `~/.local`, for your user only, and doesn't need `sudo`.
 
 To install it for all users instead:
@@ -92,10 +92,10 @@ make uninstall
 - The drive your system runs from can't be unmounted, powered off or erased.
 - Only USB drives and memory cards can be erased or written to, and only after
   you confirm the drive.
-- Right before the first change, Disker checks that it is still the same drive.
+- Right before the first change, disker checks that it is still the same drive.
 - The window stays open while a drive is being erased or written to.
 - Drives in use are never forced to unmount.
-- Disker doesn't run as root. Your system asks for a password when one is needed.
+- disker doesn't run as root. Your system asks for a password when one is needed.
 
 ## Good to know
 
@@ -103,14 +103,14 @@ make uninstall
 - **Windows installer images** usually don't start from a USB drive written this
   way. Use a tool such as Ventoy or WoeUSB for them.
 - **Unmounting in a terminal:** if you use `sudo umount`, wait for the command to
-  finish before unplugging. Disker can't see that it is still writing.
+  finish before unplugging. disker can't see that it is still writing.
 - **After powering off a drive,** unplug it and plug it in again to use it.
 - **Mounting read-only** never changes a FAT, exFAT or ext4 partition. With others,
   such as XFS and Btrfs, Linux may still finish writes that were interrupted.
 
 ## Not planned
 
-Disker is meant to stay small. For these, use GNOME Disks or GParted:
+disker is meant to stay small. For these, use GNOME Disks or GParted:
 
 - Creating, resizing or deleting individual partitions
 - Checking and repairing filesystems

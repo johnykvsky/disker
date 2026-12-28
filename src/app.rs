@@ -540,7 +540,7 @@ impl eframe::App for App {
             .frame(Frame::new().fill(colors(ui).side))
             .show(ui, |ui| {
                 bar("app", ui).show(ui, |ui| {
-                    ui.centered_and_justified(|ui| ui.label(bold("Disker").size(14.0)));
+                    ui.centered_and_justified(|ui| ui.label(bold("disker").size(14.0)));
                 });
                 egui::Panel::bottom("version")
                     .frame(Frame::new().inner_margin(8))

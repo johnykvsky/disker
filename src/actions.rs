@@ -272,7 +272,7 @@ async fn stay_awake(connection: &Connection) -> Option<zbus::OwnedFd> {
             "/org/freedesktop/login1",
             Some("org.freedesktop.login1.Manager"),
             "Inhibit",
-            &("sleep:idle", "Disker", "Writing a disk image", "block"),
+            &("sleep:idle", "disker", "Writing a disk image", "block"),
         )
         .await
         .ok()?;

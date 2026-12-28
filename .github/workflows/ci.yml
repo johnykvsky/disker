@@ -17,7 +17,7 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  # Linux only, like Disker itself. Needs no system libraries to build: X11, Wayland and
+  # Linux only, like disker itself. Needs no system libraries to build: X11, Wayland and
   # OpenGL are loaded at run time.
   check:
     name: Formatting, clippy and tests

@@ -1,4 +1,4 @@
-//! Disk logic for Disker. Nothing in here depends on the user interface.
+//! Disk logic for disker. Nothing in here depends on the user interface.
 
 mod actions;
 pub mod format;

@@ -57,7 +57,7 @@ fmt: ## Format the code
 
 check: lint test ## What CI runs: do this before a push
 
-install: ## Build Disker and add it to your applications menu
+install: ## Build disker and add it to your applications menu
 	$(not_root_home)
 	$(build_unless_root)
 	install -Dm755 $(BIN) "$(BINDIR)/disker"

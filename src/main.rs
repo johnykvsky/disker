@@ -15,7 +15,7 @@ fn main() -> eframe::Result {
         ..Default::default()
     };
     eframe::run_native(
-        "Disker",
+        "disker",
         options,
         Box::new(|cc| {
             let app = app::App::new(cc);

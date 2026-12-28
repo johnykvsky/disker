@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Disker
+Name=disker
 GenericName=Drive Manager
 Comment=Mount, unplug, erase and write images to USB drives
 Exec=disker
