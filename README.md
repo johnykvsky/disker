@@ -38,7 +38,8 @@ system service GNOME Disks uses.
 ## Requirements
 
 - Linux with UDisks2 and polkit, which most desktop distributions include
-- [Rust](https://rustup.rs) and `make`, to build the app
+- OpenGL
+- [Rust](https://rustup.rs) 1.95 or newer and `make`, only to build the app yourself
 - An XDG desktop portal, for the file picker, theme and font
 - For erasing, the tools of the filesystem you choose:
 
@@ -52,7 +53,18 @@ system service GNOME Disks uses.
 Package names can differ between distributions. The erase dialog tells you if a
 tool is missing.
 
-## Install
+## Download
+
+[Releases](https://github.com/johnykvsky/disker/releases) have a build for x86-64,
+made on Ubuntu 24.04: it needs glibc 2.39 or newer. To install it for the current
+user, with `~/.local/bin` in your `PATH`:
+
+```sh
+tar -xzf disker-*-linux-x86_64.tar.gz -C ~/.local --strip-components=1
+update-desktop-database ~/.local/share/applications
+```
+
+## Build and install
 
 From the project folder, run:
 
